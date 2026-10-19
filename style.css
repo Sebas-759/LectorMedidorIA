@@ -1,0 +1,228 @@
+
+/* ========================================
+   1. CONFIGURACIÓN GENERAL
+   ======================================== */
+
+.stApp {
+    background-color: #132344 !important;
+    color: #FAFAFA;
+}
+
+/* Contenedor principal */
+.main .block-container {
+    max-width: 720px;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    color: #FAFAFA;
+}
+
+/* Texto secundario */
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    color: #B8C0CC;
+}
+
+/* Separadores */
+hr {
+    border-color: #334155;
+}
+
+
+/* ========================================
+   2. PESTAÑAS CÁMARA / GALERÍA
+   ======================================== */
+
+/* Barra exterior */
+[data-testid="stButtonGroup"] {
+    display: flex !important;
+    width: 100% !important;
+    height: 58px !important;
+    padding: 5px !important;
+    gap: 5px !important;
+
+    background: #132344 !important;
+    border: 1px solid #713047 !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+}
+
+/* Botones sin seleccionar */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"] {
+    position: relative !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    color: #E2E8F0 !important;
+    border: none !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+/* Fondo interno transparente por defecto */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"] > div {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Pestaña seleccionada: fondo en todo el botón */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"] {
+    background: #713047 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #91415D !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Evitar que el elemento interno tape el fondo del botón */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"] > div {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Hover de la opción no seleccionada */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"]:not([aria-checked="true"]):hover {
+    background: #253657 !important;
+    color: #FFFFFF !important;
+}
+
+/* Mantener la seleccionada en granate */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"]:hover {
+    background: #713047 !important;
+}
+
+
+
+/* ========================================
+   3. ÁREA PARA SUBIR IMÁGENES
+   ======================================== */
+
+/* Caja del selector de archivos */
+[data-testid="stFileUploader"] section {
+    background-color: #1E293B !important;
+    border: 1px solid #713047 !important;
+    border-radius: 12px !important;
+    padding: 1rem !important;
+}
+
+/* Texto dentro del área */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploader"] section small,
+[data-testid="stFileUploader"] span {
+    color: #FFFFFF;
+}
+
+/* Botón para explorar archivos */
+[data-testid="stFileUploader"] button {
+    background-color: #713047 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #91415D !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Hover del botón */
+[data-testid="stFileUploader"] button:hover {
+    background-color: #91415D !important;
+    border-color: #B65A78 !important;
+    color: #FFFFFF !important;
+}
+
+/* Foco del botón */
+[data-testid="stFileUploader"] button:focus {
+    outline: 2px solid #B65A78 !important;
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   4. VISTA PREVIA DE LAS FOTOS
+   ======================================== */
+
+/* Imágenes dentro de la aplicación */
+[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+/* Cámara */
+[data-testid="stCameraInput"] {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Botones generales */
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   5. MENSAJES Y AVISOS
+   ======================================== */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   6. ADAPTACIÓN A CELULARES
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .main .block-container {
+        padding-top: 1rem;
+        padding-bottom: 1.5rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    /* Evitar que el selector se salga del ancho de pantalla */
+    [data-testid="stFileUploader"] {
+        width: 100%;
+    }
+
+    [data-testid="stFileUploader"] section {
+        padding: 0.75rem !important;
+    }
+}
+
+[data-testid="stSegmentedControl"] {
+    background-color: red !important;
+    border: 4px solid yellow !important;
+    padding: 20px !important;
+}
+
+[data-testid="stButtonGroup"] {
+    outline: 1px solid #713047 !important;
+    outline-offset: -1px !important;
+}

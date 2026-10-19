@@ -1,0 +1,6 @@
+streamlit
+Pillow
+numpy
+pyzbar
+paddleocr
+paddlepaddle
