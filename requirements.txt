@@ -4,3 +4,6 @@ numpy
 pyzbar
 paddleocr
 paddlepaddle
+fastapi
+uvicorn[standard]
+python-multipart
