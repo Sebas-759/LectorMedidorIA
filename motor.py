@@ -1,5 +1,6 @@
 import io
 import re
+import cv2
 from functools import lru_cache
 
 import numpy as np
@@ -17,6 +18,9 @@ def cargar_ocr():
     return PaddleOCR(
         lang="en",
         device="cpu",
+        use_doc_orientation_classify=False,
+        use_doc_unwarping=False,
+        use_textline_orientation=False,
     )
 
 
@@ -55,6 +59,7 @@ def reconocer_codigo(datos_foto):
 def reconocer_lectura(datos_foto):
     imagen = abrir_imagen(datos_foto)
 
+    # Convertir imagen a un arreglo NumPy
     imagen_array = np.array(imagen)
 
     ocr = cargar_ocr()
@@ -103,6 +108,11 @@ def reconocer_lectura(datos_foto):
                 candidatos.append(
                     (numero, confianza)
                 )
+    
+    print("\n========== DIAGNÓSTICO OCR ==========")
+    print("Textos detectados:", textos_detectados)
+    print("Candidatos numéricos:", candidatos)
+    print("====================================\n")
 
     if not candidatos:
         return None, textos_detectados
